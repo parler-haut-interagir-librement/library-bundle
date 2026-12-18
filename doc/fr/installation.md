@@ -1,11 +1,11 @@
-<!-- phil-dev source-sha256=326aa552a66cb0bf803e038a042c84953537c4d000fcda0353677e1095fc5bbb -->
+<!-- phil-dev source-sha256=fbdf648bc59b9a54b196126641a532a0f78c4a1236e1b5505c419e15892e32d7 -->
 # Installation
 
 ```sh
 composer require phil/library-bundle
 ```
 
-Le bundle exige PHP 8.5 ou une version plus récente, Symfony 8.2 ou une version plus récente, Doctrine ORM 3.7 et DBAL
+Le bundle exige PHP 8.5 ou une version plus récente, Symfony 8.2.2 ou une version plus récente, Doctrine ORM 3.7 et DBAL
 4.5 ou une version plus récente, Twig et Symfony UX Twig Components. Avec Symfony Flex, la recette enregistre le bundle
 et écrit sa configuration et ses routes ; sinon :
 
@@ -46,11 +46,11 @@ Les gabarits dessinent leurs éléments avec des recettes du kit PHIL UX, instal
 Toolkit :
 
 ```sh
-php bin/console ux:install alert --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install card --kit=github.com/parler-haut-interagir-librement/ux-kit
-php bin/console ux:install table --kit=github.com/parler-haut-interagir-librement/ux-kit
+php bin/console ux:install alert --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install badge --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install card --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
+php bin/console ux:install table --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
 ## Paquets facultatifs
