@@ -6,6 +6,26 @@ All notable changes to `phil/library-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-22
+
+### Changed
+
+- **Break.** The page of a title reads the loans of all its copies in one query: it made one per copy.
+  `Loans::holding()` and the port `LoanRepository` take several copies.
+- A test holds the catalogue and the page of a title to their number of queries, so that no query is added for each
+  row. The development requirements take `phil/dev-tools`, whose `QueryBudget` counts them.
+
+### Fixed
+
+- A reminder of a loan is sent as many minutes ahead as set around a change of time, when the clock runs in a timezone
+  that has one: it was an hour off.
+
+### Security
+
+- Requires `twig/twig` 3.32.1: the security release of Twig of 2026-12-21 fixes the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`, `CVE-2026-156285` and
+  `CVE-2026-156286`.
+
 ## 0.1.7-alpha - 2026-12-18
 
 ### Changed

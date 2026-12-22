@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=6331e0fc042c5a73b3b6719e5c824263c1c7a2183904f832faaff827edeabd64 -->
+<!-- phil-dev source-sha256=f8ad3a41f4f83cc3fd5a149d431adef5647ad9ce485f0fcf35bf138ad72448c1 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/library-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-22
+
+### Modifié
+
+- **Rupture.** La page d'un titre lit les prêts de tous ses exemplaires en une requête : elle en faisait une par
+  exemplaire. `Loans::holding()` et le port `LoanRepository` prennent plusieurs exemplaires.
+- Un test tient le catalogue et la page d'un titre à leur nombre de requêtes, afin qu'aucune requête ne s'ajoute pour
+  chaque ligne. Les dépendances de développement prennent `phil/dev-tools`, dont `QueryBudget` les compte.
+
+### Corrigé
+
+- Le rappel d'un prêt part le nombre de minutes d'avance prévu autour d'un changement d'heure, quand l'horloge est dans
+  un fuseau qui en a un : l'écart était d'une heure.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.1.7-alpha - 2026-12-18
 

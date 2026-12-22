@@ -45,12 +45,13 @@
         "symfony/uid": "^8.2",
         "symfony/ux-twig-component": "^3.9.1",
         "symfony/validator": "^8.2.2",
-        "twig/twig": "^3.31.1"
+        "twig/twig": "^3.32.1"
     },
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/persistence": "^4.2",
         "easycorp/easyadmin-bundle": "^5.11.2",
+        "phil/dev-tools": "^0.9@alpha",
         "phil/privacy-bundle": "^0.6@dev",
         "phil/stockroom": "^0.1@dev",
         "phil/stockroom-bundle": "^0.1@dev",
@@ -96,7 +97,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

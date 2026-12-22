@@ -11,6 +11,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use LogicException;
 use Override;
+use Phil\DevTools\Testing\QueryBudget;
 use Phil\LibraryBundle\Application\Catalogue;
 use Phil\LibraryBundle\Application\Loans;
 use Phil\LibraryBundle\Application\Message\SendLoanReminder;
@@ -69,6 +70,8 @@ use Throwable;
 #[CoversClass(DoctrineLoanRepository::class)]
 final class LibraryBundleTest extends WebTestCase
 {
+    use QueryBudget;
+
     private KernelBrowser $client;
 
     #[Override]
@@ -158,6 +161,26 @@ final class LibraryBundleTest extends WebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
+    public function testTheCatalogueAndATitleReadAFixedNumberOfQueries(): void
+    {
+        $id = '';
+
+        foreach (range(1, 5) as $number) {
+            $id = $this->shelve('Azul '.$number, array_map(static fn (int $copy): string => \sprintf('G-%d-%d', $number, $copy), range(1, 5)), 2, 4);
+        }
+
+        $this->service(Loans::class, Loans::class)->lend('G-5-1', 'card-7');
+        $entityManager = $this->service('doctrine.orm.entity_manager', EntityManagerInterface::class);
+        $entityManager->clear();
+
+        $list = $this->assertQueryBudget(2, fn (): Crawler => $this->client->request('GET', '/library/'));
+        self::assertCount(2, $list->filter('a[href^="/library/titles/"]'), 'The page of the test kernel.');
+
+        $entityManager->clear();
+        $title = $this->assertQueryBudget(3, fn (): Crawler => $this->client->request('GET', '/library/titles/'.$id));
+        self::assertCount(5, $title->filter('tbody tr'));
+    }
+
     public function testAnIdentifierOtherThanAVersionedUuidIsNotRouted(): void
     {
         $router = self::getContainer()->get('router');
@@ -189,7 +212,8 @@ final class LibraryBundleTest extends WebTestCase
 
         $lent = $this->client->submit($page->selectButton('Lend')->form(['lend[barcode]' => 'G-1', 'lend[member]' => 'card-7']));
         self::assertResponseIsSuccessful();
-        self::assertSame('Azul (G-1) is lent until 2026-11-27.', trim($lent->filter('.isAlert')->text()));
+        self::assertSame('Azul (G-1) is lent until 2026-11-27.', trim($lent->filter('[data-slot="alert"]')->text()));
+        self::assertNull($lent->filter('[data-slot="alert"]')->attr('role'), 'rendered with the page, the notice is read in its flow');
 
         $again = $this->client->submit($lent->selectButton('Lend')->form(['lend[barcode]' => 'G-1', 'lend[member]' => 'card-8']));
         self::assertResponseStatusCodeSame(422);
@@ -204,7 +228,7 @@ final class LibraryBundleTest extends WebTestCase
 
         $back = $this->client->submit($unknown->selectButton('Take back')->form(['return[barcode]' => 'G-1', 'return[condition]' => 'incomplete', 'return[note]' => 'Two tiles missing.']));
         self::assertResponseIsSuccessful();
-        self::assertSame('Azul (G-1) is back.', trim($back->filter('.isAlert')->text()));
+        self::assertSame('Azul (G-1) is back.', trim($back->filter('[data-slot="alert"]')->text()));
         $copy = $this->service(Catalogue::class, Catalogue::class)->copyByBarcode('G-1');
         self::assertSame([CopyCondition::Incomplete, 'Two tiles missing.'], [$copy->condition(), $copy->note()]);
 
