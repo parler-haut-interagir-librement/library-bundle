@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=f8ad3a41f4f83cc3fd5a149d431adef5647ad9ce485f0fcf35bf138ad72448c1 -->
+<!-- phil-dev source-sha256=7527d2581c676b7ee7a6ebe2d663306e0cff02db1a7989abb89696de861044a0 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,29 @@
 Tous les changements notables de `phil/library-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne. Voir [Mise à niveau depuis
+0.2](doc/fr/installation.md#mise-à-niveau-depuis-02). Sur PostgreSQL, il n'y a rien à exécuter.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, `ann` ne lit plus les prêts d'`Ann`, leurs limites ne comptent plus les prêts l'une de l'autre,
+  et oublier l'une n'oublie plus l'autre : le membre d'un prêt ne fixait aucune collation, si bien qu'il ignorait la
+  casse. `BinaryKeysListener` lui donne `utf8mb4_bin`.
+
+### Modifié
+
+- Le comptoir et `Catalogue::copyByBarcode()` trouvent l'exemplaire qui porte exactement le code à barres, puis celui qui
+  le porte en majuscules, pareil sur toutes les bases de données : MySQL et MariaDB ignoraient la casse et les accents,
+  PostgreSQL et SQLite non. `BinaryKeysListener` donne `utf8mb4_bin` au code à barres et à l'article de stock d'un
+  exemplaire, et deux codes à barres peuvent maintenant ne différer que par la casse.
+- Un prêt déplace l'article de stock que l'exemplaire nomme exactement, sinon en majuscules, et lève `UnknownStock`
+  autrement.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
 
 ## 0.2.0-alpha - 2026-12-22
 

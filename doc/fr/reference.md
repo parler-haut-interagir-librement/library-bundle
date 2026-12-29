@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b5f3b68f6b1b5944346960445bd961dd05576b5b21385d319371ceae42633b14 -->
+<!-- phil-dev source-sha256=8af5f83219ac61fd6753dded2db544c628dbc9a2f28e86bd276a150502805fdb -->
 # Référence
 
 Chaque type du bundle, avec son rôle.
@@ -18,6 +18,7 @@ Chaque type du bundle, avec son rôle.
 | `Domain\Event\CopyLent`, `CopyReturned` | Les événements d'un exemplaire remis et rendu, avec des identifiants seulement |
 | `Domain\Exception\InvalidLibraryData` | Une valeur ou un changement refusé |
 | `Application\Catalogue` | Les titres, les fiches, les exemplaires, les états, les liens avec stockroom |
+| `Application\CopyLookup` | L'exemplaire que nomme un code à barres, exactement, sinon en majuscules |
 | `Application\Loans` | Prête, réserve, enregistre la sortie, renouvelle, reprend, annule, perd ; oublie l'historique |
 | `Application\LoanPolicy` | Les règles des prêts, et un exemplaire tel que `phil/reservation` le voit |
 | `Application\Reminders` | Envoie les rappels et les avis dus |
@@ -33,6 +34,7 @@ Chaque type du bundle, avec son rôle.
 | `Infrastructure\Doctrine\DbalTitleSearch` | La recherche avec DBAL |
 | `Application\Contract\LoanTransaction` | Le port qui exécute un prêt et son mouvement de stock dans une seule transaction |
 | `Infrastructure\Doctrine\DbalLoanTransaction` | Cette transaction sur la connexion DBAL de la bibliothèque, câblée quand `phil/stockroom-bundle` la partage |
+| `Infrastructure\Doctrine\BinaryKeysListener` | Les identifiants des membres et de leurs sujets en `utf8mb4_bin` sur MySQL et MariaDB, à l'événement `loadClassMetadata` de l'ORM |
 | `Infrastructure\Stockroom\StockroomLink` | Les mouvements de stock par `phil/stockroom`, dans les transactions de `phil/stockroom-bundle` quand il est installé |
 | `Infrastructure\Stockroom\NoStockLink` | Aucune réserve : rien ne bouge |
 | `Infrastructure\Messenger\MessengerReminderSender` | Envoie chaque rappel sous forme de message |
