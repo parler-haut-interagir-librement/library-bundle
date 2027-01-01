@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7527d2581c676b7ee7a6ebe2d663306e0cff02db1a7989abb89696de861044a0 -->
+<!-- phil-dev source-sha256=ea682bfa4c5969a0a9f2ad0373877519b0fef0f85309276f248f5abcd31e76dd -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,19 @@
 Tous les changements notables de `phil/library-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.4.0-alpha - 2027-01-01
+
+### Ajouté
+
+- Un exemplaire qui a changé de mains pendant que le formulaire du comptoir était ouvert n'est plus repris à son nouveau
+  membre : la page dit « Le prêt a changé. Vérifiez l’exemplaire. » et garde ce qui a été saisi. `Loans::giveBack()`
+  prend le moment où le retour a commencé, `$seenAt`, et refuse un prêt plus récent avec la raison `changed`.
+
+### Corrigé
+
+- Un numéro de page trop grand pour un entier dans l'adresse, `?page=99999999999999999999`, se lit de nouveau comme la
+  page la plus lointaine : le Serializer de Symfony 8.2.3 le refuse, et la première page s'affichait.
 
 ## 0.3.0-alpha - 2026-12-29
 

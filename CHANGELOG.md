@@ -6,6 +6,19 @@ All notable changes to `phil/library-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.4.0-alpha - 2027-01-01
+
+### Added
+
+- A copy that changed hands while the desk's form was open is no longer taken back from its new member: the page says “The
+  loan has changed. Check the copy.” and keeps what was typed. `Loans::giveBack()` takes the moment the return was begun
+  as `$seenAt`, and refuses a later loan with the reason `changed`.
+
+### Fixed
+
+- A page number of the query string too large for an integer, `?page=99999999999999999999`, reads as the furthest page
+  again: the Serializer of Symfony 8.2.3 refuses it, and the first page was shown.
+
 ## 0.3.0-alpha - 2026-12-29
 
 **When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
